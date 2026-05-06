@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孤岛绮谭</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- 标题画面 -->
+<div id="title-screen" class="screen active">
+  <div class="title-bg"></div>
+  <div class="title-content">
+    <h1 class="game-title">孤岛绮谭</h1>
+    <p class="subtitle">民国二十七年 · 云城</p>
+    <div class="title-deco">━━━ ◈ ━━━</div>
+    <p class="intro">孤岛时期，暗流涌动，繁华与腐朽并存。<br>你是一名记者——你的笔，将改变许多人的命运。</p>
+    <div class="login-box">
+      <input type="text" id="nickname-input" placeholder="请输入你的名字" maxlength="20" autocomplete="off">
+      <button id="start-btn" onclick="startGame()">开始游戏</button>
+    </div>
+    <p class="hint">输入昵称即可开始</p>
+  </div>
+</div>
+
+<!-- 游戏主界面 -->
+<div id="game-screen" class="screen">
+  <!-- 主舞台区 -->
+  <div class="stage" id="stage">
+    <!-- 场景背景 -->
+    <div class="stage-bg" id="stage-bg"></div>
+
+    <!-- 场景名标签 -->
+    <div class="scene-label" id="scene-label">报社编辑部</div>
+
+    <!-- 章节标签 -->
+    <div class="chapter-label" id="chapter-label">第一章</div>
+
+    <!-- 底栏按钮 -->
+    <div class="top-buttons">
+      <button onclick="openSaveMenu()" title="存档">💾</button>
+      <button onclick="openLoadMenu()" title="读档">📖</button>
+      <button id="bgm-btn" onclick="toggleBGM()" title="音乐">🎵</button>
+      <button id="auto-btn" onclick="toggleAuto()" title="自动">⏭</button>
+    </div>
+  </div>
+
+  <!-- 底部对话框 -->
+  <div class="dialog-box" id="dialog-box">
+    <!-- 小头像 -->
+    <div class="avatar-wrap" id="avatar-wrap" style="display:none;">
+      <div class="avatar-ring"></div>
+      <img id="avatar-img" src="" alt="">
+    </div>
+
+    <!-- 对话内容 -->
+    <div class="dialog-content">
+      <div class="speaker-name" id="speaker-name"></div>
+      <div class="dialog-text" id="dialog-text"></div>
+      <div class="dialog-hint" id="dialog-hint">▼</div>
+    </div>
+  </div>
+
+  <!-- 选项区 -->
+  <div class="choices-overlay" id="choices-overlay" style="display:none;">
+    <div class="choices-inner" id="choices-inner"></div>
+  </div>
+</div>
+
+<!-- 存档/读档弹窗 -->
+<div id="save-menu" class="modal">
+  <div class="modal-content">
+    <h3 id="save-menu-title">存档</h3>
+    <div class="save-slots" id="save-slots"></div>
+    <button class="modal-close" onclick="closeSaveMenu()">关闭</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js?v=3"></script>
+</body>
+</html>
